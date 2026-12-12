@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Apply] | CCU Media Co</title>
+<meta name="claude:search" content="Draft application form page for a marketing agency funnel, with placeholder field labels for name, contact, business and biggest challenge. Step one of a two-step booking flow.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<!-- STEP 2 OF THE FUNNEL: application form -->
+<header class="simple-head">
+  <a href="index.html" class="logo-ph" style="text-decoration:none"><i></i>CCU MEDIA CO</a>
+  <div class="progress"><b>● Step 1: Apply</b><span>→</span><span>Step 2: Book your call</span></div>
+</header>
+
+<section>
+  <div class="wrap narrow center">
+    <span class="eyebrow">[Eyebrow]</span>
+    <h1 style="font-size:clamp(2rem,4vw,3rem)">[Application headline]</h1>
+    <p class="lead muted">[Why we ask these questions, e.g. "So we come to the call prepared"]</p>
+
+    <!-- REPLACE the form's handling: connect it to ClickFunnels / GHL / Typeform / Google Sheets.
+         For now, submitting just goes to the thank-you page and sends nothing. -->
+    <form class="form-card" id="apply-form">
+      <label for="f-name">[Full name]</label>
+      <input id="f-name" name="name" required>
+      <label for="f-email">[Email]</label>
+      <input id="f-email" name="email" type="email" required>
+      <label for="f-phone">[Phone / WhatsApp]</label>
+      <input id="f-phone" name="phone" type="tel" required>
+      <label for="f-biz">[Business name]</label>
+      <input id="f-biz" name="business">
+      <label for="f-site">[Website or Instagram]</label>
+      <input id="f-site" name="website">
+      <label for="f-rev">[Monthly revenue]</label>
+      <select id="f-rev" name="revenue">
+        <option value="">[Select]</option>
+        <option>[Range 1]</option><option>[Range 2]</option><option>[Range 3]</option><option>[Range 4]</option>
+      </select>
+      <label for="f-goal">[What's your biggest marketing challenge right now?]</label>
+      <textarea id="f-goal" name="challenge" rows="4"></textarea>
+      <button class="btn" type="submit">[Submit and pick a time] →</button>
+      <p class="btn-note muted center">[Privacy line: we never share your details]</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <div>© <span id="yr"></span> CCU Media Co</div>
+    <nav><a href="#">Privacy policy</a><a href="#">Terms</a></nav>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  document.getElementById('apply-form').addEventListener('submit', e => {
+    e.preventDefault();
+    location.href = 'thank-you.html';
+  });
+</script>
+</body>
+</html>
